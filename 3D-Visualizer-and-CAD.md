@@ -1,15 +1,17 @@
-### 📄 Сторінка 4: `3D-Visualizer-and-CAD.md` (Візуалізатор та Fusion 360)
+# 🎨 3D Visualizer & CAD Guidelines
 
-
-# 🎨 3D Visualization Engine & CAD Guidelines
+This page documents the 3D visualization host application built with the Ursina Engine, the CAD rules used for modeling and exporting arm segment meshes in Autodesk Fusion 360, and the upcoming development roadmap.
 
 ---
 
-## 1. Kinematic Parenting Hierarchy
-The Python visualizer (`Ursina Engine`) constructs the arm using parent-child transforms:
+## 1. 3D Visualizer Stack & Setup
 
-```text
-shoulder (Parent: World / Grid)
-   └── forearm (Parent: shoulder, Offset: Elbow Pivot)
-          └── hand (Parent: forearm, Offset: Wrist Pivot)
-2. CAD Export Rules (Autodesk Fusion 360)Components: Export each arm segment as an isolated mesh file (shoulder.obj, forearm.obj, hand.obj).Pivot Origin Locations:shoulder.obj — Origin $(0,0,0)$ must be placed at the center of the shoulder sphere joint.forearm.obj — Origin $(0,0,0)$ must be placed at the elbow hinge axis.hand.obj — Origin $(0,0,0)$ must be placed at the wrist rotational axis.Axis Orientation:$+Y$ — Downward along the bone axis.$+Z$ — Forward.$+X$ — Rightward.
+The real-time motion tracking visualizer runs on Python 3 using the **Ursina Engine** framework for rapid 3D rendering and **PySerial** for parsing JSON streams from the Master ESP32-C3 node.
+
+### System Requirements & Dependencies:
+* **Python Version:** 3.10+
+* **Dependencies:** `ursina`, `pyserial`
+
+```bash
+pip install ursina pyserial
+
