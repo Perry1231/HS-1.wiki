@@ -1,4 +1,3 @@
-#  3D Visualizer & CAD Guidelines
 
 This page documents the 3D visualization host application built with the Ursina Engine, the CAD rules used for modeling and exporting arm segment meshes in Autodesk Fusion 360, and the upcoming development roadmap.
 
