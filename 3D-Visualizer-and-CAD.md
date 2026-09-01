@@ -3,7 +3,7 @@ This page documents the 3D visualization host application built with the Ursina 
 
 ---
 
-## 1. 3D Visualizer Stack & Setup
+## 3D Visualizer Stack & Setup
 
 The real-time motion tracking visualizer runs on Python 3 using the **Ursina Engine** framework for rapid 3D rendering and **PySerial** for parsing JSON streams from the Master ESP32-C3 node.
 
