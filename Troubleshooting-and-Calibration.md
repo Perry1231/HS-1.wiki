@@ -1,7 +1,4 @@
-## 📄 Сторінка 5: `Troubleshooting-and-Calibration.md` (Налаштування та усунення несправностей)
-
-
-# 🛠 Troubleshooting & Sensor Calibration
+#  Troubleshooting & Sensor Calibration
 
 ---
 
