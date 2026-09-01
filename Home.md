@@ -1,4 +1,4 @@
-# 🦾 HS-1 Kinematic Suit — Wiki & Base Knowledge
+#  HS-1 Kinematic Suit — Wiki & Base Knowledge
 
 Welcome to the official knowledge base for the **HS-1 (Motion Tracking System)** project.
 
@@ -6,16 +6,16 @@ Welcome to the official knowledge base for the **HS-1 (Motion Tracking System)**
 
 ---
 
-### 🗺 Wiki Navigation:
+###  Wiki Navigation:
 
-* 🔌 **[Hardware & Wiring Specification](Hardware-and-Wiring)** — Schematics, soldering layout, pinout matrix, and passive components.
-* 💻 **[Firmware & Protocols](Firmware-and-Protocols)** — ESP32-C3 firmware architecture, cascaded UART transmission, binary structs, and JSON schema.
-* 🎨 **[3D Visualizer & CAD Guidelines](3D-Visualizer-and-CAD)** — Ursina Engine setup, Fusion 360 model export, and joint pivot configurations.
-* 🛠 **[Troubleshooting & Calibration](Troubleshooting-and-Calibration)** — BNO055 sensor calibration, COM port conflicts, and I2C debugging.
+*  **[Hardware & Wiring Specification](Hardware-and-Wiring)** — Schematics, soldering layout, pinout matrix, and passive components.
+*  **[Firmware & Protocols](Firmware-and-Protocols)** — ESP32-C3 firmware architecture, cascaded UART transmission, binary structs, and JSON schema.
+*  **[3D Visualizer & CAD Guidelines](3D-Visualizer-and-CAD)** — Ursina Engine setup, Fusion 360 model export, and joint pivot configurations.
+*  **[Troubleshooting & Calibration](Troubleshooting-and-Calibration)** — BNO055 sensor calibration, COM port conflicts, and I2C debugging.
 
 ---
 
-### 🚀 System Summary:
+###  System Summary:
 * **Tracked Nodes (Right Arm):** 3 (Hand, Forearm, Shoulder/Master).
 * **Sensors:** 9-DOF IMU Adafruit BNO055 (Absolute Orientation Fusion).
 * **Microcontrollers:** ESP32-C3 SuperMini (3x units in a serial UART cascade).
