@@ -1,6 +1,6 @@
 # 🔌 Hardware Architecture & Wiring Specifications
 
-This page provides the complete Hardware Specification, Bill of Materials (BOM), and exact wiring schematics for the **HS-1 Kinematic Suit**.
+This page provides the complete Hardware Specification, Bill of Materials (BOM), full-suit connectivity topology, and exact wiring schematics for the **HS-1 Kinematic Suit**.
 
 ---
 
@@ -12,7 +12,7 @@ This page provides the complete Hardware Specification, Bill of Materials (BOM),
 * **Silicone Wire (20 AWG):** 20 meters
 * **Pull-up Resistors:** 10 kOhm (optional / as needed)
 * **Perfboards (5x7 cm):** 14 pcs
-* **Auxiliary Components:** Connectors, header pins, passive elements
+* **Auxiliary Components:** Connectors, header pins, passive decoupling capacitors
 
 ---
 
@@ -34,7 +34,7 @@ Each node connects its local ESP32-C3 SuperMini to a dedicated BNO-055 sensor ov
 
 ## 2. Inter-Module Cascaded UART Bus
 
-Data flows sequentially across nodes via hardware UART before arriving at the Main ESP32-C3 Multiplexer controller:
+Data flows sequentially across arm nodes via hardware UART before arriving at the Main ESP32-C3 Multiplexer controller:
 
 | Sender Node | Receiver Node | Physical Connection Routing |
 | :--- | :--- | :--- |
@@ -44,7 +44,37 @@ Data flows sequentially across nodes via hardware UART before arriving at the Ma
 
 ---
 
-## 3. Node Schematics & Wiring Layout
+## 3. Full System Connection Topology & Power Distribution
+
+The entire HS-1 system consists of 13 tracking nodes and 1 Main Processing Controller (ESP32-C3 + Multiplexer). All nodes share a common power backbone and ground reference.
+
+```text
+========================================================================================================
+                                     POWER & GROUND BACKBONE
+                    [ Main Power Supply / Battery Pack: 5V VBUS & Common GND ]
+========================================================================================================
+       |                                       |                                       |
+       +---> [Node 13 (Hand)]                  +---> [Node 12 (Forearm)]               +---> [Node 1 (Shoulder)]
+       |     • VCC / GND                       |     • VCC / GND                       |     • VCC / GND
+       |     • ESP32-C3 + BNO-055              |     • ESP32-C3 + BNO-055              |     • ESP32-C3 + BNO-055
+       |                                       |                                       |
+       |  UART Cascade Line                    |  UART Cascade Line                    |  Master Output
+       +--[Tx: GPIO4] --------> [Rx: GPIO1]----+--[Tx: GPIO4] --------> [Rx: GPIO1]----+--[Tx: GPIO4] ---+
+                                                                                                          |
+                                                                                                          v
+                                                                                           +--------------------------+
+                                                                                           |  Main ESP32-C3 Hub       |
+                                                                                           |  (Multiplexer Controller)|
+                                                                                           +--------------------------+
+                                                                                                          |
+                                                                                                          v [USB CDC Serial / JSON]
+                                                                                                   +--------------+
+                                                                                                   | Host PC / App|
+                                                                                                   +--------------+
+
+```
+
+## 4. Node Schematics & Wiring Layout
 
 ```text
        ESP32-C3 SuperMini                          BNO-055 IMU
@@ -66,7 +96,7 @@ Data flows sequentially across nodes via hardware UART before arriving at the Ma
 
 
 
-## 4. Hardware Notes & Assembly Rules
+## 5. Hardware Notes & Assembly Rules
 I2C Protocol Lock: Soldering I2C line to GND forces the sensor to operate strictly in I2C mode.
 
 Unused Pins: Unused protocol selection lines (PS0, PS1) must be pulled to GND to prevent floating logic levels.
